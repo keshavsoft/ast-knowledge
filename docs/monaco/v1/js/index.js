@@ -1,4 +1,4 @@
-import '../../../../src/index.js';
+import '../../../dist/v1/min.js';
 import editors from './editors/index.js';
 import addListeners from './addListeners/index.js';
 import actions from './addListeners/actions.js';
