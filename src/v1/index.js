@@ -2,6 +2,7 @@ import extractImports from "./extractImports.js";
 import extractExports from "./extractExports.js";
 import extractFunctionBodies from "./extractFunctionBodies.js";
 import { extractRouteCallsFromBody } from "./extractRouteCalls.js";
+import registerGlobal from "./register/index.js";
 
 const analyzeAst = (ast) => {
     const body = ast?.body ?? [];
@@ -34,3 +35,5 @@ const analyzeAst = (ast) => {
 
 export { analyzeAst };
 export default analyzeAst;
+
+registerGlobal(analyzeAst);

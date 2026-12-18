@@ -10,15 +10,36 @@
   },
   "files": [
     "src",
+    "docs",
     "README.md"
   ],
   "scripts": {
+    "build": "npx @keshavsoft/build-cli",
     "check": "node scripts/check.mjs",
     "test": "node --test \"test/**/*.test.js\""
   },
   "engines": {
     "node": ">=20"
   },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://keshavsoft.github.io/ast-knowledge/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keshavsoft/ast-knowledge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/keshavsoft/ast-knowledge/issues"
+  },
+  "keywords": [
+    "ast",
+    "estree",
+    "ast-knowledge",
+    "static-analysis",
+    "json",
+    "keshavsoft"
+  ],
   "license": "MIT",
   "devDependencies": {
     "json-api-builder-input": "file:../json-api-builder-input"

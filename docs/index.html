@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>ast-knowledge | KeshavSoft</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --ink: #182230;
+      --muted: #617083;
+      --line: #e4eaf0;
+      --blue: #1769d2;
+      --wash: #f4f8fc
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 16px/1.7 system-ui, -apple-system, Segoe UI, sans-serif;
+      background: #fff
+    }
+
+    header {
+      padding: 18px max(24px, calc((100% - 1120px)/2));
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap
+    }
+
+    .brand {
+      font-weight: 750;
+      font-size: 19px;
+      color: var(--blue);
+      text-decoration: none
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none
+    }
+
+    a:hover {
+      text-decoration: underline
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 52px 24px 80px
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font-size: 12px
+    }
+
+    h1 {
+      font-size: clamp(34px, 5.5vw, 54px);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+      margin: 12px 0 18px
+    }
+
+    h2 {
+      font-size: 26px;
+      letter-spacing: -.02em;
+      margin: 42px 0 12px
+    }
+
+    p {
+      color: #39485a
+    }
+
+    .lead {
+      font-size: 20px;
+      max-width: 780px;
+      color: var(--muted)
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 26px 0 42px
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 17px;
+      border: 1px solid var(--blue);
+      border-radius: 8px;
+      font-weight: 650
+    }
+
+    .primary {
+      background: var(--blue);
+      color: #fff
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 24px 0
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      background: #fff
+    }
+
+    .card h3 {
+      margin: 0 0 8px
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted)
+    }
+
+    pre {
+      overflow: auto;
+      background: #101b2b;
+      color: #e8f0fa;
+      padding: 20px;
+      border-radius: 10px;
+      font-size: 14px
+    }
+
+    code {
+      background: var(--wash);
+      padding: 2px 5px;
+      border-radius: 4px
+    }
+
+    pre code {
+      background: none;
+      padding: 0
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px;
+      text-align: center;
+      color: var(--muted)
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="brand" href="./index.html">ast-knowledge</a>
+    <nav>
+      <a href="./index.html">Overview</a>
+      <a href="./monaco/index.html">Monaco</a>
+      <a href="./dist/v1/min.js">dist/v1/min.js</a>
+      <a href="https://www.npmjs.com/package/ast-knowledge" target="_blank" rel="noopener noreferrer">npm ↗</a>
+      <a href="https://github.com/keshavsoft/ast-knowledge" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="eyebrow">KeshavSoft · Pure ESTree Analysis</div>
+    <h1>Turn any ESTree AST into readable structural knowledge.</h1>
+    <p class="lead">Zero-dependency analyzer that inspects an AST JSON and returns imports, exports, function bodies, and route calls — ready for both Node builds and <code>window.ks.ast.knowledge</code> in the browser.</p>
+
+    <div class="actions">
+      <a class="btn primary" href="./monaco/v1/">Launch Monaco V1 ↗</a>
+      <a class="btn" href="./monaco/index.html">Monaco Versions</a>
+      <a class="btn" href="https://www.npmjs.com/package/ast-knowledge" target="_blank" rel="noopener noreferrer">View on npm</a>
+      <a class="btn" href="https://github.com/keshavsoft/ast-knowledge" target="_blank" rel="noopener noreferrer">Explore source</a>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h3>01 · Imports &amp; Exports</h3>
+        <p>Extracts exact <code>startIndex</code>, <code>endIndex</code>, local identifiers, and default export kind.</p>
+      </section>
+      <section class="card">
+        <h3>02 · Function Bodies</h3>
+        <p>Detects function wrappers like <code>routes(input)</code>, statement counts, and <code>returnIndex</code>.</p>
+      </section>
+      <section class="card">
+        <h3>03 · Browser Ready</h3>
+        <p>Exposes <code>window.ks.ast.knowledge.analyzeAst</code> via ESM bundle at <code>./dist/v1/min.js</code>.</p>
+      </section>
+    </div>
+
+    <h2>Quickstart (Node)</h2>
+    <pre><code>npm install ast-knowledge</code></pre>
+    <pre><code>import analyzeAst from "ast-knowledge";
+
+const knowledge = analyzeAst(astJson);
+console.log(knowledge);</code></pre>
+
+    <h2>Quickstart (Browser · window.ks)</h2>
+    <pre><code>&lt;script type="module" src="https://keshavsoft.github.io/ast-knowledge/dist/v1/min.js"&gt;&lt;/script&gt;
+&lt;script type="module"&gt;
+  const knowledge = window.ks.ast.knowledge.analyzeAst(astJson);
+  console.log(knowledge);
+&lt;/script&gt;</code></pre>
+  </main>
+
+  <footer>
+    KeshavSoft · MIT License ·
+    <a href="https://keshavsoft.github.io/ast-knowledge/">GitHub Pages</a> ·
+    <a href="https://www.npmjs.com/package/ast-knowledge">npm</a> ·
+    <a href="https://github.com/keshavsoft/ast-knowledge">GitHub</a>
+  </footer>
+</body>
+
+</html>
