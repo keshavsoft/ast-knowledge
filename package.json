@@ -20,5 +20,7 @@
     "node": ">=20"
   },
   "license": "MIT",
-  "author": "KeshavSoft"
+  "devDependencies": {
+    "json-api-builder-input": "file:../json-api-builder-input"
+  }
 }
