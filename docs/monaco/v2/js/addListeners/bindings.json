@@ -1,0 +1,12 @@
+[
+  {
+    "event": "click",
+    "selector": "#analyzeAstButtonId",
+    "action": "analyzeAstAction"
+  },
+  {
+    "event": "click",
+    "selector": "#copyResultButtonId",
+    "action": "copyResultAction"
+  }
+]

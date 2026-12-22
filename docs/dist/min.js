@@ -92,7 +92,7 @@ var e = (e = []) => {
 	}), t;
 }, l = {
 	name: "ast-knowledge",
-	version: "1.2.1"
+	version: "1.2.2"
 }, u = (e) => {
 	e && typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.ast ??= {}, globalThis.ks.ast.knowledge = {
 		meta: l,
